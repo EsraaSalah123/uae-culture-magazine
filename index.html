@@ -1,0 +1,1607 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مجلة الثقافة الإماراتية | تراث أصيل.. بثقافة متجددة</title>
+  <!-- استدعاء خطوط Google Fonts العربية (Cairo و Amiri) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- استدعاء مكتبة الأيقونات Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <!-- استدعاء إطار العمل Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            burgundy: {
+              DEFAULT: '#6B1426',
+              dark: '#4A0C19',
+              light: '#8C1D35'
+            },
+            gold: {
+              DEFAULT: '#D4AF37',
+              light: '#E6C865',
+              dark: '#B08D22'
+            },
+            sand: {
+              DEFAULT: '#EFE8D8',
+              light: '#FAF7F0',
+              dark: '#DFD4BC'
+            },
+            palm: {
+              DEFAULT: '#1B4D3E',
+              light: '#276B56',
+              dark: '#12352B'
+            }
+          },
+          fontFamily: {
+            sans: ['Cairo', 'sans-serif'],
+            serif: ['Amiri', 'serif']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* تنسيقات إضافية للهوية البصرية والزخارف الإماراتية */
+    body {
+      font-family: 'Cairo', sans-serif;
+      background-color: #FAF7F0;
+      color: #241C18;
+      overflow-x: hidden;
+    }
+
+    .font-editorial {
+      font-family: 'Amiri', serif;
+    }
+
+    /* زخرفة هندسية مستوحاة من السدو والعمارة الإماراتية */
+    .emirati-pattern {
+      background-color: #6B1426;
+      background-image: url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M20 0L40 20L20 40L0 20L20 0zm0 8.5L8.5 20 20 31.5 31.5 20 20 8.5z' fill='%23D4AF37' fill-opacity='0.14' fill-rule='evenodd'/%3E%3C/svg%3E");
+    }
+
+    .emirati-divider {
+      height: 14px;
+      background-image: url("data:image/svg+xml,%3Csvg width='60' height='14' viewBox='0 0 60 14' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 7L7 0L14 7L7 14L0 7zm15 0L22 0L29 7L22 14L15 7zm15 0L37 0L44 7L37 14L30 7zm15 0L52 0L59 7L52 14L45 7z' fill='%23D4AF37' fill-opacity='0.45'/%3E%3C/svg%3E");
+      background-repeat: repeat-x;
+      background-position: center;
+    }
+
+    /* شريط تمرير أنيق */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #EFE8D8;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #6B1426;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #4A0C19;
+    }
+
+    /* حركات انتقال هادئة */
+    .fade-in {
+      animation: fadeIn 0.35s ease-in-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-burgundy selection:text-white">
+
+  <!-- الشريط العلوي الأكاديمي والتعريفي (Top Bar) -->
+  <div class="emirati-pattern text-sand-light text-xs sm:text-sm py-2 px-4 border-b border-gold/30">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-3">
+        <span class="inline-flex items-center gap-1.5 bg-black/25 px-3 py-1 rounded-full text-gold font-semibold">
+          <i class="fa-solid fa-graduation-cap"></i>
+          مشروع تخرج تطبيقي • قسم الإعلام الإلكتروني
+        </span>
+        <span class="hidden md:inline text-sand/90">إعداد الطالب: عمر طارق مصطفى الطيب (S210089502)</span>
+      </div>
+      <div class="flex items-center gap-2">
+        <button onclick="navigateTo('about')" class="hover:text-gold transition px-2 py-1 rounded">عن المشروع</button>
+        <span class="text-gold/50">|</span>
+        <button onclick="navigateTo('contact')" class="hover:text-gold transition px-2 py-1 rounded">اتصل بنا</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- الهيدر الرئيسي للمجلة (Header) -->
+  <header class="bg-sand-light/95 backdrop-blur-md sticky top-0 z-40 border-b border-sand-dark shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 py-3.5">
+      <div class="flex flex-col lg:flex-row items-center justify-between gap-4">
+        
+        <!-- الشعار واسم المجلة -->
+        <div class="flex items-center justify-between w-full lg:w-auto">
+          <button onclick="navigateTo('home')" class="flex items-center gap-3.5 text-right group focus:outline-none">
+            <!-- شعار SVG مخصص يجمع بين البرج التراثي والصقر -->
+            <div class="w-14 h-14 rounded-2xl bg-burgundy flex items-center justify-center shadow-md border-2 border-gold group-hover:scale-105 transition-transform shrink-0">
+              <svg class="w-9 h-9 text-gold" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <!-- برج البارجيل التراثي -->
+                <path d="M22 12H42V26H22V12Z" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/>
+                <path d="M27 12V26M32 12V26M37 12V26" stroke="currentColor" stroke-width="2"/>
+                <path d="M19 12H45M20 26H44" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+                <!-- جناح صقر تجريدي يحمل هوية الأصالة والحداثة -->
+                <path d="M14 48C22 48 34 42 48 28C45 38 38 48 24 52C19 53.5 14 51 14 48Z" fill="currentColor"/>
+                <path d="M18 40C25 40 33 35 42 26" stroke="#FAF7F0" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div>
+              <span class="block text-xs font-bold text-palm tracking-wide">مجلة إلكترونية ثقافية متخصصة</span>
+              <h1 class="text-2xl sm:text-3xl font-extrabold text-burgundy leading-tight">الثقافة الإماراتية</h1>
+              <p class="text-xs sm:text-sm font-semibold text-gold-dark">تراث أصيل.. بثقافة متجددة</p>
+            </div>
+          </button>
+
+          <!-- زر القائمة للهواتف -->
+          <button id="mobile-menu-btn" onclick="toggleMobileMenu()" class="lg:hidden p-3 rounded-xl bg-sand text-burgundy hover:bg-burgundy hover:text-white transition" aria-label="فتح القائمة">
+            <i class="fa-solid fa-bars text-xl"></i>
+          </button>
+        </div>
+
+        <!-- أدوات البحث ولوحة تحكم WordPress -->
+        <div class="flex flex-wrap sm:flex-nowrap items-center gap-3 w-full lg:w-auto justify-end">
+          <!-- مربع البحث الفوري -->
+          <div class="relative flex-grow sm:w-64 md:w-72">
+            <input
+              type="text"
+              id="global-search-input"
+              oninput="handleLiveSearch(this.value)"
+              placeholder="ابحث في المقالات والتراث..."
+              class="w-full bg-white border border-sand-dark rounded-xl py-2.5 pr-10 pl-4 text-sm focus:outline-none focus:border-burgundy focus:ring-2 focus:ring-burgundy/15 transition"
+            />
+            <i class="fa-solid fa-magnifying-glass absolute right-3.5 top-1/2 -translate-y-1/2 text-burgundy/60"></i>
+          </div>
+
+          <!-- زر الدخول إلى لوحة تحكم WordPress المحاكية -->
+          <button
+            onclick="navigateTo('admin')"
+            class="inline-flex items-center justify-center gap-2 bg-palm hover:bg-palm-dark text-white font-bold text-sm px-4 py-2.5 rounded-xl shadow-sm transition shrink-0 border border-palm-light"
+          >
+            <i class="fa-brands fa-wordpress text-lg text-gold"></i>
+            <span>لوحة تحكم WordPress</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- قائمة التنقل الرئيسية (Desktop Navigation) -->
+      <nav id="main-nav" class="hidden lg:flex items-center justify-between mt-3.5 pt-3 border-t border-sand-dark/70 text-sm font-bold">
+        <ul id="nav-links-list" class="flex flex-wrap items-center gap-1">
+          <!-- يتم توليد الروابط ديناميكيًا لضمان تزامن حالة التفعيل -->
+        </ul>
+      </nav>
+
+      <!-- قائمة التنقل للهواتف (Mobile Navigation) -->
+      <nav id="mobile-nav" class="hidden lg:hidden mt-3 pt-3 border-t border-sand-dark">
+        <ul id="mobile-nav-links-list" class="grid grid-cols-2 sm:grid-cols-3 gap-2 text-sm font-bold">
+          <!-- يتم توليد روابط الجوال ديناميكيًا -->
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- المحتوى الديناميكي الرئيسي (Main SPA Container) -->
+  <main id="app-root" class="flex-grow">
+    <!-- يتم حقن محتوى الصفحة النشطة هنا عبر JavaScript -->
+  </main>
+
+  <!-- التذييل (Footer) -->
+  <footer class="bg-burgundy-dark text-sand-light mt-16 border-t-4 border-gold">
+    <div class="max-w-7xl mx-auto px-4 py-12">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+        
+        <!-- العمود الأول: هوية المجلة -->
+        <div class="lg:col-span-2 space-y-4">
+          <div class="flex items-center gap-3">
+            <div class="w-11 h-11 rounded-xl bg-burgundy border border-gold flex items-center justify-center text-gold">
+              <i class="fa-solid fa-landmark text-xl"></i>
+            </div>
+            <div>
+              <h2 class="text-xl font-extrabold text-white">مجلة الثقافة الإماراتية</h2>
+              <p class="text-xs text-gold font-semibold">تراث أصيل.. بثقافة متجددة</p>
+            </div>
+          </div>
+          <p class="text-sm text-sand/85 leading-relaxed max-w-xl">
+            منصة إعلامية رقمية متخصصة تُعنى بتوثيق التراث الإماراتي وإبراز العادات والتقاليد والحرف اليدوية والأزياء والأكلات الشعبية والفنون، بأسلوب صحفي حديث يجمع بين أصالة الموروث وتطور وسائل الإعلام الإلكتروني.
+          </p>
+          <div class="bg-black/20 border border-gold/25 rounded-xl p-3.5 text-xs text-sand/90 space-y-1">
+            <p><strong class="text-gold">إعداد الطالب:</strong> عمر طارق مصطفى الطيب</p>
+            <p><strong class="text-gold">الرقم الجامعي:</strong> S210089502 • <strong class="text-gold">القسم:</strong> الإعلام الإلكتروني</p>
+          </div>
+        </div>
+
+        <!-- العمود الثاني: الأقسام التحريرية -->
+        <div>
+          <h3 class="text-base font-extrabold text-gold mb-4 flex items-center gap-2">
+            <i class="fa-solid fa-layer-group text-sm"></i>
+            أقسام المجلة
+          </h3>
+          <ul class="space-y-2 text-sm text-sand/85">
+            <li><button onclick="navigateTo('category', 'التراث الإماراتي')" class="hover:text-gold transition">التراث الإماراتي</button></li>
+            <li><button onclick="navigateTo('category', 'العادات والتقاليد')" class="hover:text-gold transition">العادات والتقاليد</button></li>
+            <li><button onclick="navigateTo('category', 'الحرف والمهن التقليدية')" class="hover:text-gold transition">الحرف والمهن التقليدية</button></li>
+            <li><button onclick="navigateTo('category', 'الأزياء الإماراتية')" class="hover:text-gold transition">الأزياء الإماراتية</button></li>
+            <li><button onclick="navigateTo('category', 'الأكلات الشعبية')" class="hover:text-gold transition">الأكلات الشعبية</button></li>
+            <li><button onclick="navigateTo('category', 'الفنون والمناسبات')" class="hover:text-gold transition">الفنون والمناسبات</button></li>
+            <li><button onclick="navigateTo('category', 'المقابلات الصحفية')" class="hover:text-gold transition">المقابلات الصحفية</button></li>
+          </ul>
+        </div>
+
+        <!-- العمود الثالث: روابط سريعة -->
+        <div>
+          <h3 class="text-base font-extrabold text-gold mb-4 flex items-center gap-2">
+            <i class="fa-solid fa-compass text-sm"></i>
+            روابط سريعة
+          </h3>
+          <ul class="space-y-2 text-sm text-sand/85">
+            <li><button onclick="navigateTo('home')" class="hover:text-gold transition">الصفحة الرئيسية</button></li>
+            <li><button onclick="navigateTo('about')" class="hover:text-gold transition">من نحن ورسالة المشروع</button></li>
+            <li><button onclick="navigateTo('contact')" class="hover:text-gold transition">اتصل بنا</button></li>
+            <li><button onclick="navigateTo('admin')" class="hover:text-gold transition text-gold-light font-semibold">إدارة المحتوى (WordPress)</button></li>
+          </ul>
+        </div>
+
+      </div>
+
+      <div class="emirati-divider my-8 opacity-60"></div>
+
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-sand/75">
+        <p>© مجلة الثقافة الإماراتية — نموذج تطبيقي لمشروع التخرج في الإعلام الإلكتروني.</p>
+        <p>جميع المحتويات الصحفية والتصميمية مُعدة لأغراض العرض الأكاديمي.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- صندوق رسائل الإشعارات المخصص (Toast Notification بديل alert) -->
+  <div id="toast-box" class="fixed bottom-5 left-5 z-50 hidden transform transition-all duration-300">
+    <div class="bg-palm text-white px-5 py-3.5 rounded-2xl shadow-xl border border-gold flex items-center gap-3 text-sm font-bold">
+      <i id="toast-icon" class="fa-solid fa-circle-check text-gold text-lg"></i>
+      <span id="toast-message">تمت العملية بنجاح</span>
+    </div>
+  </div>
+
+  <!-- منطق التطبيق وإدارة المحتوى (JavaScript) -->
+  <script>
+    // =========================================================================
+    // 1. البيانات التأسيسية للأقسام والمقالات الصحفية الموثوقة
+    // =========================================================================
+    const CATEGORIES = [
+      {
+        id: 'heritage',
+        name: 'التراث الإماراتي',
+        icon: 'fa-fort-awesome',
+        color: '#6B1426',
+        image: 'https://cdn1.matadornetwork.com/blogs/1/2021/06/Dubai-wind-towers-219649834-1200x852.jpg',
+        description: 'نافذة معرفية توثق تاريخ دولة الإمارات، والعمارة التقليدية، والبراجيل، والحصون، والموروث الثقافي الأصيل.'
+      },
+      {
+        id: 'traditions',
+        name: 'العادات والتقاليد',
+        icon: 'fa-mug-hot',
+        color: '#1B4D3E',
+        image: 'https://cdn.arabsstock.com/uploads/images/432725/arabic-coffee-dallah-and-dates-thumbnail-432725.webp',
+        description: 'استكشاف منظومة السنع الإماراتي، وقيم الضيافة العربية، والمجلس، والمناسبات الاجتماعية المتوارثة.'
+      },
+      {
+        id: 'crafts',
+        name: 'الحرف والمهن التقليدية',
+        icon: 'fa-hands-holding',
+        color: '#B08D22',
+        image: 'https://middle-east-online.com/sites/default/files/styles/home_special_coverage_1920xauto/public/2026-12/Omani-man-craft-woven-palm-fronds.jpg?itok=I5T-mJMi',
+        description: 'حكاية الإبداع اليدوي للأجداد في السدو، والتلي، وسف الخوص، وصناعة السفن الخشبية، والغوص على اللؤلؤ.'
+      },
+      {
+        id: 'fashion',
+        name: 'الأزياء الإماراتية',
+        icon: 'fa-shirt',
+        color: '#6B1426',
+        image: 'https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=1000&q=80',
+        description: 'ملامح الأناقة التراثية للرجال والنساء، ومكونات الزي الإماراتي الأصيل ودلالاته الاجتماعية والجمالية.'
+      },
+      {
+        id: 'cuisine',
+        name: 'الأكلات الشعبية',
+        icon: 'fa-utensils',
+        color: '#1B4D3E',
+        image: 'https://almayauae.com/wp-content/uploads/2026/04/machboos-luqaimat-arabic-coffee-flatbread-and-fresh-dates.webp',
+        description: 'رحلة في مذاقات المطبخ الإماراتي الأصيل، وأطباق الكرم مثل الهريس، والمجبوس، واللقيمات، والبلاليط.'
+      },
+      {
+        id: 'arts',
+        name: 'الفنون والمناسبات',
+        icon: 'fa-music',
+        color: '#B08D22',
+        image: 'https://images.unsplash.com/photo-1547234935-80c7145ec969?auto=format&fit=crop&w=1000&q=80',
+        description: 'توثيق الفنون الأدائية الشعبية كالعيالة والرزفة، والاحتفالات الوطنية والمواسم الثقافية في الإمارات.'
+      },
+      {
+        id: 'interviews',
+        name: 'المقابلات الصحفية',
+        icon: 'fa-microphone-lines',
+        color: '#6B1426',
+        image: 'https://images.unsplash.com/photo-1526772662000-3f88f10405ff?auto=format&fit=crop&w=1000&q=80',
+        description: 'حوارات صحفية ومنهجية تسلط الضوء على جهود صون التراث الإماراتي ونقله للأجيال عبر الإعلام الحديث.'
+      }
+    ];
+
+    // مكتبة صور تراثية جاهزة للاستخدام في لوحة تحكم WordPress
+    const PRESET_IMAGES = [
+      { label: 'البراجيل والعمارة التراثية', url: 'https://cdn1.matadornetwork.com/blogs/1/2021/06/Dubai-wind-towers-219649834-1200x852.jpg' },
+      { label: 'الدلة والقهوة العربية والتمور', url: 'https://cdn.arabsstock.com/uploads/images/432725/arabic-coffee-dallah-and-dates-thumbnail-432725.webp' },
+      { label: 'الحرف اليدوية وسف الخوص', url: 'https://middle-east-online.com/sites/default/files/styles/home_special_coverage_1920xauto/public/2026-12/Omani-man-craft-woven-palm-fronds.jpg?itok=I5T-mJMi' },
+      { label: 'المجبوس واللقيمات والأكلات الشعبية', url: 'https://almayauae.com/wp-content/uploads/2026/04/machboos-luqaimat-arabic-coffee-flatbread-and-fresh-dates.webp' },
+      { label: 'الصحراء والكثبان الرملية', url: 'https://images.unsplash.com/photo-1547234935-80c7145ec969?auto=format&fit=crop&w=1000&q=80' },
+      { label: 'أفق التراث والحداثة في الإمارات', url: 'https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=1000&q=80' }
+    ];
+
+    const DEFAULT_ARTICLES = [
+      {
+        id: 'art-1',
+        title: 'الضيافة الإماراتية وأصالة الكرم.. مجلس الأجداد ومدرسة السنع',
+        category: 'العادات والتقاليد',
+        featured: true,
+        readTime: '4 دقائق',
+        author: 'هيئة التحرير',
+        image: 'https://cdn.arabsstock.com/uploads/images/432725/arabic-coffee-dallah-and-dates-thumbnail-432725.webp',
+        excerpt: 'تشكّل الضيافة في المجتمع الإماراتي ركيزة أصيلة من ركائز السنع، حيث يجسد المجلس فضاءً للتواصل والتراحم وتبادل المعرفة بين الأجيال.',
+        quote: '«السنع الإماراتي ليس مجرد آداب للضيافة، بل هو منظومة قيمية متكاملة تعزز التماسك الاجتماعي وتكرّم الضيف.»',
+        sections: [
+          {
+            heading: 'المجلس: مدرسة القيم والتواصل',
+            body: 'يمثل المجلس الإماراتي مؤسسة اجتماعية وثقافية عريقة، يجتمع فيها الأهل والأعيان والشباب لمناقشة شؤون الحياة وتبادل الأحاديث الودية. وفي هذا الفضاء يتعلم الأبناء آداب الاستماع والحديث، واحترام الكبير، وتوقير الضيف منذ الصغر.'
+          },
+          {
+            heading: 'طقوس القهوة العربية والدلة',
+            body: 'تتصدر القهوة العربية (القهوة الإماراتية) مشاهد الضيافة الأصيلة، وتخضع لتقاليد دقيقة في الإعداد والتقديم؛ إذ تُمسك الدلة باليد اليسرى والفنجان باليد اليمنى، ويُقدم للضيف بدءًا من اليمين أو من كبير القوم، مع الحرص على صب كمية مناسبة في قاع الفنجان تعبيرًا عن الحفاوة واستمرار الترحيب.'
+          },
+          {
+            heading: 'الفوالة والتمور رمز الجود',
+            body: 'لا تكتمل الضيافة الإماراتية دون تقديم التمور الفاخرة والفواكه والحلويات الشعبية فيما يُعرف محليًا بـ«الفوالة»، وهي مائدة تعكس روح السخاء والكرم التي توارثها أهل الإمارات عبر الأجيال.'
+          }
+        ]
+      },
+      {
+        id: 'art-2',
+        title: 'السدو والتلي.. حكاية أنامل إماراتية تنسج تاريخ الأرض',
+        category: 'الحرف والمهن التقليدية',
+        featured: true,
+        readTime: '5 دقائق',
+        author: 'هيئة التحرير',
+        image: 'https://middle-east-online.com/sites/default/files/styles/home_special_coverage_1920xauto/public/2026-12/Omani-man-craft-woven-palm-fronds.jpg?itok=I5T-mJMi',
+        excerpt: 'تروي الحرف اليدوية التقليدية في الإمارات قصة إبداع الإنسان وتكيّفه مع بيئته، محوّلًا خامات الطبيعة إلى قطع فنية نابضة بالجمال.',
+        quote: '«حافظت الحرف التراثية الإماراتية على حضورها بوصفها شاهدًا حيًا على مهارة الأجداد وذاكرة الوطن.»',
+        sections: [
+          {
+            heading: 'حرفة السدو وجماليات النسيج البدوي',
+            body: 'يُعد السدو من أعرق حرف النسيج التقليدية في البيئة الصحراوية الإماراتية، حيث تُغزل خيوط الصوف والوبر وتُصبغ بألوان طبيعية كالأحمر والأسود والأبيض والبيج، لتُنسج منها بيوت الشعر والسجاد والوسائد ذات النقوش الهندسية المتناسقة.'
+          },
+          {
+            heading: 'التلي: زينة الأثواب الإماراتية',
+            body: 'تتميز حرفة «التلي» بدقتها العالية، إذ تُستخدم أداة «الكاجوجة» لجدل الخيوط القطنية والفضية والذهبية في ضفائر متداخلة تُزيّن أكمام وأطراف الأثواب النسائية التقليدية، مانحةً إياها بريقًا وأناقة خاصة.'
+          },
+          {
+            heading: 'سف الخوص وصناعات النخيل',
+            body: 'ارتبطت حياة أهل الإمارات بالنخلة ارتباطًا وثيقًا، فاستثمروا سعفها في حرفة «سف الخوص» لإنتاج السرود والمكبة والمهفة والسلال، مما يعكس ثقافة الاستدامة والاستفادة المثلى من الموارد المحلية.'
+          }
+        ]
+      },
+      {
+        id: 'art-3',
+        title: 'الهريس والمجبوس واللقيمات.. نكهات الأصالة في المطبخ الإماراتي',
+        category: 'الأكلات الشعبية',
+        featured: true,
+        readTime: '4 دقائق',
+        author: 'هيئة التحرير',
+        image: 'https://almayauae.com/wp-content/uploads/2026/04/machboos-luqaimat-arabic-coffee-flatbread-and-fresh-dates.webp',
+        excerpt: 'يعكس المطبخ الإماراتي ثراء البيئة المحلية وتنوعها بين الصحراء والواحات والبحر، مقدمًا أطباقًا ارتبطت بالمناسبات والاجتماعات العائلية.',
+        quote: '«تمتزج البهارات الإماراتية الأصيلة مع القمح والأرز والتمور لتصنع مائدة تعبّر عن هوية المكان وكرم أهله.»',
+        sections: [
+          {
+            heading: 'الهريس: سيد الموائد والمناسبات',
+            body: 'يُعد طبق «الهريس» من أشهر الأكلات الشعبية الإماراتية وأكثرها حضورًا في الأعياد والمناسبات الاجتماعية، ويُحضر من حبوب القمح الكاملة واللحم بعد طهيهما لساعات طويلة حتى يتجانس القوام، ثم يُزين بالسمن المحلي.'
+          },
+          {
+            heading: 'المجبوس ونكهة البزار الإماراتي',
+            body: 'يجمع «المجبوس» بين الأرز المتبل واللحم أو الدجاج أو السمك، ويستمد مذاقه الفريد من خلطة التوابل الإماراتية التقليدية «البزار» إلى جانب الليمون المجفف «اللومي» والهيل والزعفران.'
+          },
+          {
+            heading: 'اللقيمات: حلوى الضيافة الذهبية',
+            body: 'تتزين الموائد الإماراتية بطبق «اللقيمات»، وهي كرات عجين مقرمشة من الخارج وهشة من الداخل، تُنكّه بالهيل والزعفران وتُغمر بدبس التمر المحلي أو العسل، لتُقدم إلى جانب القهوة العربية.'
+          }
+        ]
+      },
+      {
+        id: 'art-4',
+        title: 'الأزياء التقليدية الإماراتية.. أناقة الهوية ورمزية الموروث',
+        category: 'الأزياء الإماراتية',
+        featured: false,
+        readTime: '4 دقائق',
+        author: 'هيئة التحرير',
+        image: 'https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=1000&q=80',
+        excerpt: 'تمثل الملابس التقليدية في دولة الإمارات رمزًا للاعتزاز بالهوية الوطنية، وتجمع بين البساطة والوقار وملاءمة المناخ المحلي.',
+        quote: '«تظل الأزياء الإماراتية التقليدية حاضرًة بقوة في الحياة اليومية والمناسبات الرسمية بوصفها عنوانًا للأصالة.»',
+        sections: [
+          {
+            heading: 'الزي الرجالي: الكندورة والغترة والعقال',
+            body: 'يتكون الزي الرجالي الإماراتي من «الكندورة» الفضفاضة التي تتميز بتفاصيلها الأنيقة مثل «الفراخة»، وتُكمّل بـ«الغترة» البيضاء أو الشماغ و«العقال»، إضافة إلى «البشت» الذي يُرتدى في المناسبات الرسمية والأعياد.'
+          },
+          {
+            heading: 'الزي النسائي: الثوب والمخور والبرقع',
+            body: 'تتألق المرأة الإماراتية بـ«الكندورة المخورة» المطرزة بخيوط ملونة وذهبية، و«الثوب» الشفاف المزخرف الذي يُرتدى فوقها في المناسبات، إلى جانب «الشيلة» التي تغطي الرأس بأسلوب يعكس الحشمة والأناقة.'
+          }
+        ]
+      },
+      {
+        id: 'art-5',
+        title: 'الفنون الشعبية في المناسبات الإماراتية.. العيالة والرزفة أهازيج الفخر',
+        category: 'الفنون والمناسبات',
+        featured: false,
+        readTime: '4 دقائق',
+        author: 'هيئة التحرير',
+        image: 'https://images.unsplash.com/photo-1547234935-80c7145ec969?auto=format&fit=crop&w=1000&q=80',
+        excerpt: 'تنبض المناسبات الوطنية والاجتماعية في الإمارات بإيقاعات الفنون الأدائية الأصيلة التي تعبر عن الفرح والتلاحم والاعتزاز بالوطن.',
+        quote: '«الفنون الشعبية الإماراتية لغة جماعية توحد الصفوف وتنقل روح الفرح والبطولة عبر الألحان والأشعار.»',
+        sections: [
+          {
+            heading: 'فن العيالة: لوحة التلاحم والفخر',
+            body: 'يُعد فن «العيالة» من أبرز الفنون الشعبية في الإمارات، حيث يصطف المؤدون في صفين متقابلين متماسكين بالأيدي، يرددون الأشعار الحماسية على إيقاع الطبول والدفوف، بينما يتحرك حملة السيوف والعصي في الوسط بتناغم لافت.'
+          },
+          {
+            heading: 'الرزفة واليولة في الاحتفالات',
+            body: 'يحضر فن «الرزفة» بقوة في الأعراس والمناسبات الوطنية، معتمدًا على الأداء الشعري الجماعي دون آلات إيقاعية في كثير من الأحيان، يرافقه استعراض مهارة «اليولة» التي تعكس الخفة والبراعة.'
+          }
+        ]
+      },
+      {
+        id: 'art-6',
+        title: 'البراجيل والعمارة التراثية.. عبقرية التكيّف مع البيئة في الإمارات',
+        category: 'التراث الإماراتي',
+        featured: false,
+        readTime: '5 دقائق',
+        author: 'هيئة التحرير',
+        image: 'https://cdn1.matadornetwork.com/blogs/1/2021/06/Dubai-wind-towers-219649834-1200x852.jpg',
+        excerpt: 'تجسد العمارة التقليدية في دولة الإمارات ذكاءً هندسيًا فريدًا استثمر المواد المحلية والرياح الطبيعية لتوفير بيئة سكنية مريحة.',
+        quote: '«البراجيل شاهد معماري على قدرة الإنسان الإماراتي على ابتكار حلول بيئية مستدامة من قلب الطبيعة.»',
+        sections: [
+          {
+            heading: 'البراجيل: أبراج الهواء الطبيعية',
+            body: 'تتميز البيوت التراثية في المناطق الساحلية والتاريخية بوجود «البراجيل» أو أبراج الرياح، وهي ملاقف هوائية مرتفعة مصممة لالتقاط النسيم من جميع الاتجاهات وتوجيهه إلى داخل الغرف لتلطيف الأجواء خلال فصل الصيف.'
+          },
+          {
+            heading: 'مواد البناء المحلية والخصوصية المعمارية',
+            body: 'اعتمد البناء التقليدي على الحجر المرجاني والجص والطين وجذوع النخيل، مع تصميم فناء داخلي «الحوش» يوفر الخصوصية والتهوية الطبيعية، ويعكس روح الترابط الأسري في البيت الإماراتي القديم.'
+          }
+        ]
+      },
+      {
+        id: 'art-7',
+        title: 'حوار ثقافي: كيف تسهم المجلات الإلكترونية في صون الموروث الإماراتي ونقله للأجيال؟',
+        category: 'المقابلات الصحفية',
+        featured: false,
+        readTime: '5 دقائق',
+        author: 'قسم الحوارات الثقافية',
+        image: 'https://images.unsplash.com/photo-1526772662000-3f88f10405ff?auto=format&fit=crop&w=1000&q=80',
+        excerpt: 'حوار صحفي منهجي يناقش دور المنصات الإعلامية المتخصصة في توثيق الثقافة الإماراتية وتقديمها بلغة رقمية معاصرة.',
+        quote: '«الإعلام الإلكتروني المتخصص يمثل جسرًا حيويًا يربط بين عمق التراث الإماراتي وتطلعات الشباب في العصر الرقمي.»',
+        isInterview: true,
+        qaList: [
+          {
+            q: 'ما الأهمية التي تمثلها المجلات الإلكترونية المتخصصة في مجال الثقافة والتراث الإماراتي؟',
+            a: 'تكمن أهميتها في جمع المعلومات الثقافية والتراثية الموثوقة في منصة رقمية واحدة منظمة، مما يسهل على القارئ والباحث والزائر الوصول إلى محتوى دقيق يعرّف بمفردات الهوية الإماراتية بعيدًا عن التشتت.'
+          },
+          {
+            q: 'كيف يمكن تحقيق التوازن بين أصالة المحتوى التراثي وحداثة العرض الرقمي؟',
+            a: 'يتحقق ذلك من خلال الالتزام بالدقة العلمية واللغوية في صياغة النصوص وتوثيق المصطلحات التراثية، مع تقديمها في قوالب صحفية وبصرية حديثة مثل القصص المصورة، والإنفوجرافيك، والمقاطع المرئية.'
+          },
+          {
+            q: 'ما أبرز الموضوعات التي تحظى باهتمام الجمهور الشاب عند تصفح المحتوى التراثي؟',
+            a: 'يميل الشباب إلى الموضوعات التي تروي قصص العادات والتقاليد، والحرف اليدوية، والأزياء والأكلات الشعبية، خاصة عندما تُعرض بأسلوب مبسط يربط بين دلالات الماضي واستمراريتها في الحاضر.'
+          },
+          {
+            q: 'كيف تسهم الوسائط المتعددة في تعزيز جاذبية المجلة الإلكترونية الثقافية؟',
+            a: 'تمنح الصور الفوتوغرافية عالية الجودة، والتسجيلات الصوتية للأهازيج الشعبية، والرسوم التوضيحية بعدًا حيويًا للمقال الصحفي، وتجعل تجربة القراءة أكثر تفاعلية ووضوحًا.'
+          }
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // 2. إدارة الحالة والتخزين المحلي (State & LocalStorage CMS)
+    // =========================================================================
+    const STORAGE_KEY = 'emirati_culture_magazine_articles_v1';
+
+    function loadArticles() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+        }
+      } catch (e) {
+        console.error('خطأ في قراءة البيانات من التخزين المحلي:', e);
+      }
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(DEFAULT_ARTICLES));
+      return [...DEFAULT_ARTICLES];
+    }
+
+    function saveArticles(articlesList) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(articlesList));
+      } catch (e) {
+        console.error('خطأ في حفظ البيانات:', e);
+      }
+    }
+
+    let state = {
+      articles: loadArticles(),
+      currentView: 'home', // 'home' | 'category' | 'article' | 'about' | 'contact' | 'admin' | 'search'
+      selectedCategory: null,
+      selectedArticleId: null,
+      searchQuery: '',
+      editingArticleId: null
+    };
+
+    // =========================================================================
+    // 3. وظائف التنقل والإشعارات (Navigation & Toast)
+    // =========================================================================
+    function showToast(message, isError = false) {
+      const box = document.getElementById('toast-box');
+      const msgEl = document.getElementById('toast-message');
+      const iconEl = document.getElementById('toast-icon');
+      const innerDiv = box.firstElementChild;
+
+      msgEl.textContent = message;
+      if (isError) {
+        innerDiv.classList.remove('bg-palm');
+        innerDiv.classList.add('bg-burgundy');
+        iconEl.className = 'fa-solid fa-circle-exclamation text-gold text-lg';
+      } else {
+        innerDiv.classList.remove('bg-burgundy');
+        innerDiv.classList.add('bg-palm');
+        iconEl.className = 'fa-solid fa-circle-check text-gold text-lg';
+      }
+
+      box.classList.remove('hidden');
+      clearTimeout(window.toastTimer);
+      window.toastTimer = setTimeout(() => {
+        box.classList.add('hidden');
+      }, 3500);
+    }
+
+    function toggleMobileMenu() {
+      const mobileNav = document.getElementById('mobile-nav');
+      mobileNav.classList.toggle('hidden');
+    }
+
+    function navigateTo(view, param = null) {
+      state.currentView = view;
+      if (view === 'category') {
+        state.selectedCategory = param;
+      } else if (view === 'article') {
+        state.selectedArticleId = param;
+      } else if (view === 'admin') {
+        state.editingArticleId = param;
+      }
+
+      // إغلاق قائمة الجوال عند التنقل
+      const mobileNav = document.getElementById('mobile-nav');
+      if (mobileNav && !mobileNav.classList.contains('hidden')) {
+        mobileNav.classList.add('hidden');
+      }
+
+      renderNav();
+      renderApp();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function handleLiveSearch(query) {
+      state.searchQuery = query.trim();
+      if (state.searchQuery.length > 0) {
+        state.currentView = 'search';
+      } else if (state.currentView === 'search') {
+        state.currentView = 'home';
+      }
+      renderNav();
+      renderApp();
+    }
+
+    // =========================================================================
+    // 4. بناء شريط التنقل (Navigation Rendering)
+    // =========================================================================
+    function renderNav() {
+      const navItems = [
+        { label: 'الرئيسية', view: 'home', param: null },
+        ...CATEGORIES.map(c => ({ label: c.name, view: 'category', param: c.name })),
+        { label: 'من نحن', view: 'about', param: null },
+        { label: 'اتصل بنا', view: 'contact', param: null }
+      ];
+
+      const desktopList = document.getElementById('nav-links-list');
+      const mobileList = document.getElementById('mobile-nav-links-list');
+
+      desktopList.innerHTML = navItems.map(item => {
+        const isActive =
+          (state.currentView === item.view && item.view !== 'category') ||
+          (state.currentView === 'category' && state.selectedCategory === item.param);
+
+        const activeClass = isActive
+          ? 'bg-burgundy text-white shadow-sm'
+          : 'text-stone-800 hover:bg-sand hover:text-burgundy';
+
+        const paramStr = item.param ? `'${item.param}'` : 'null';
+        return `
+          <li>
+            <button onclick="navigateTo('${item.view}', ${paramStr})" class="px-3 py-2 rounded-xl transition ${activeClass}">
+              ${item.label}
+            </button>
+          </li>
+        `;
+      }).join('');
+
+      mobileList.innerHTML = navItems.map(item => {
+        const isActive =
+          (state.currentView === item.view && item.view !== 'category') ||
+          (state.currentView === 'category' && state.selectedCategory === item.param);
+
+        const activeClass = isActive
+          ? 'bg-burgundy text-white'
+          : 'bg-white text-stone-800 border border-sand-dark hover:border-burgundy';
+
+        const paramStr = item.param ? `'${item.param}'` : 'null';
+        return `
+          <li>
+            <button onclick="navigateTo('${item.view}', ${paramStr})" class="w-full text-right px-3 py-2.5 rounded-xl transition text-xs font-bold ${activeClass}">
+              ${item.label}
+            </button>
+          </li>
+        `;
+      }).join('');
+    }
+
+    // =========================================================================
+    // 5. مكونات واجهة المستخدم المشتركة (Cards & Helpers)
+    // =========================================================================
+    function createArticleCardHTML(article) {
+      return `
+        <article class="bg-white rounded-2xl overflow-hidden border border-sand-dark/80 shadow-sm hover:shadow-md transition-all flex flex-col group">
+          <div class="relative h-52 overflow-hidden bg-sand">
+            <img
+              src="${article.image}"
+              alt="${article.title}"
+              onerror="this.src='https://placehold.co/800x500/6B1426/EFE8D8?text=الثقافة+الإماراتية'"
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+            />
+            <button
+              onclick="navigateTo('category', '${article.category}')"
+              class="absolute top-3.5 right-3.5 bg-burgundy/95 hover:bg-burgundy text-white text-xs font-bold px-3 py-1.5 rounded-full shadow"
+            >
+              ${article.category}
+            </button>
+          </div>
+          <div class="p-5 flex-grow flex flex-col justify-between">
+            <div>
+              <div class="flex items-center gap-3 text-xs text-stone-500 mb-2">
+                <span><i class="fa-regular fa-clock ml-1 text-gold-dark"></i>${article.readTime || '4 دقائق'}</span>
+                <span>•</span>
+                <span>${article.author || 'هيئة التحرير'}</span>
+              </div>
+              <h3 class="text-lg font-extrabold text-stone-900 group-hover:text-burgundy transition leading-snug mb-2.5">
+                <button onclick="navigateTo('article', '${article.id}')" class="text-right focus:outline-none">
+                  ${article.title}
+                </button>
+              </h3>
+              <p class="text-sm text-stone-600 line-clamp-3 leading-relaxed mb-4">
+                ${article.excerpt}
+              </p>
+            </div>
+            <div class="pt-3 border-t border-sand flex items-center justify-between">
+              <button
+                onclick="navigateTo('article', '${article.id}')"
+                class="inline-flex items-center gap-2 text-sm font-bold text-palm hover:text-burgundy transition"
+              >
+                <span>اقرأ الموضوع كاملًا</span>
+                <i class="fa-solid fa-arrow-left text-xs"></i>
+              </button>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    // =========================================================================
+    // 6. عرض الصفحة الرئيسية (Home View)
+    // =========================================================================
+    function renderHomeView() {
+      const heroArticle = state.articles[0];
+      const latestArticles = state.articles.slice(0, 6);
+      const featuredArticles = state.articles.filter(a => a.featured).slice(0, 3);
+
+      return `
+        <div class="fade-in">
+          <!-- البانر الرئيسي للموضوع المميز (Hero Feature) -->
+          <section class="max-w-7xl mx-auto px-4 pt-8 pb-6">
+            <div class="relative rounded-3xl overflow-hidden bg-burgundy-dark shadow-lg border-2 border-gold/40 min-h-[420px] flex items-end">
+              <img
+                src="https://cdn1.matadornetwork.com/blogs/1/2021/06/Dubai-wind-towers-219649834-1200x852.jpg"
+                alt="العمارة التراثية الإماراتية"
+                class="absolute inset-0 w-full h-full object-cover opacity-55"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-burgundy-dark via-burgundy-dark/70 to-transparent"></div>
+              
+              <div class="relative z-10 p-6 sm:p-10 md:p-12 max-w-3xl text-white space-y-4">
+                <div class="inline-flex items-center gap-2 bg-gold text-stone-950 text-xs sm:text-sm font-extrabold px-4 py-1.5 rounded-full">
+                  <i class="fa-solid fa-star"></i>
+                  <span>ملف العدد الرئيسي • تراث أصيل.. بثقافة متجددة</span>
+                </div>
+                <h2 class="text-2xl sm:text-4xl md:text-5xl font-extrabold leading-tight">
+                  ${heroArticle ? heroArticle.title : 'الثقافة الإماراتية.. رحلة في عمق الهوية والموروث الأصيل'}
+                </h2>
+                <p class="text-sm sm:text-base text-sand leading-relaxed">
+                  ${heroArticle ? heroArticle.excerpt : 'نستكشف معًا ملامح الضيافة الإماراتية، والحرف التقليدية، والعمارة التراثية، والفنون الشعبية بأسلوب صحفي رقمي حديث.'}
+                </p>
+                <div class="pt-2 flex flex-wrap items-center gap-3">
+                  ${heroArticle ? `
+                    <button
+                      onclick="navigateTo('article', '${heroArticle.id}')"
+                      class="bg-burgundy hover:bg-burgundy-light text-white border border-gold font-bold px-6 py-3 rounded-xl shadow transition inline-flex items-center gap-2"
+                    >
+                      <span>اقرأ الملف الرئيسي</span>
+                      <i class="fa-solid fa-arrow-left"></i>
+                    </button>
+                  ` : ''}
+                  <button
+                    onclick="navigateTo('about')"
+                    class="bg-white/15 hover:bg-white/25 backdrop-blur-sm text-white font-bold px-5 py-3 rounded-xl transition"
+                  >
+                    تعرّف على رسالة المجلة
+                  </button>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <div class="max-w-7xl mx-auto px-4"><div class="emirati-divider my-4"></div></div>
+
+          <!-- قسم أقسام المجلة في بطاقات مصورة تفاعلية -->
+          <section class="max-w-7xl mx-auto px-4 py-8">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-6">
+              <div>
+                <span class="text-xs font-extrabold text-gold-dark uppercase tracking-wider">التبويب التحريري</span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-burgundy">أقسام المجلة</h2>
+              </div>
+              <p class="text-sm text-stone-600">تصفّح أبواب الثقافة والتراث الإماراتي المتخصصة</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+              ${CATEGORIES.map(cat => {
+                const count = state.articles.filter(a => a.category === cat.name).length;
+                return `
+                  <button
+                    onclick="navigateTo('category', '${cat.name}')"
+                    class="group relative h-44 rounded-2xl overflow-hidden text-right shadow-sm border border-sand-dark hover:border-gold transition-all"
+                  >
+                    <img
+                      src="${cat.image}"
+                      alt="${cat.name}"
+                      class="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                    />
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/45 to-black/15"></div>
+                    <div class="relative z-10 h-full p-5 flex flex-col justify-between text-white">
+                      <div class="flex items-center justify-between">
+                        <span class="w-10 h-10 rounded-xl bg-burgundy/90 border border-gold/60 flex items-center justify-center text-gold">
+                          <i class="fa-solid ${cat.icon}"></i>
+                        </span>
+                        <span class="text-xs bg-white/20 backdrop-blur-sm px-2.5 py-1 rounded-full font-semibold">
+                          ${count} موضوع
+                        </span>
+                      </div>
+                      <div>
+                        <h3 class="text-lg font-extrabold group-hover:text-gold transition">${cat.name}</h3>
+                        <p class="text-xs text-sand/85 line-clamp-1 mt-0.5">${cat.description}</p>
+                      </div>
+                    </div>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+          </section>
+
+          <!-- قسم أحدث المقالات والتقارير -->
+          <section class="max-w-7xl mx-auto px-4 py-8">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-6">
+              <div>
+                <span class="text-xs font-extrabold text-palm uppercase tracking-wider">الإنتاج الصحفي</span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-burgundy">أحدث المقالات والتقارير</h2>
+              </div>
+              <button
+                onclick="navigateTo('admin')"
+                class="text-sm font-bold text-palm hover:text-burgundy inline-flex items-center gap-1.5"
+              >
+                <i class="fa-solid fa-plus-circle"></i>
+                <span>إضافة مقال جديد من لوحة التحكم</span>
+              </button>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              ${latestArticles.map(article => createArticleCardHTML(article)).join('')}
+            </div>
+          </section>
+
+          <!-- قسم موضوعات مميزة -->
+          ${featuredArticles.length > 0 ? `
+            <section class="bg-sand/70 border-y border-sand-dark py-12 mt-6">
+              <div class="max-w-7xl mx-auto px-4">
+                <div class="flex items-center gap-3 mb-6">
+                  <div class="w-10 h-10 rounded-xl bg-burgundy text-gold flex items-center justify-center">
+                    <i class="fa-solid fa-bookmark"></i>
+                  </div>
+                  <div>
+                    <h2 class="text-2xl font-extrabold text-burgundy">موضوعات مميزة</h2>
+                    <p class="text-xs sm:text-sm text-stone-600">مختارات تحريرية تسلط الضوء على أبرز ملامح الهوية الإماراتية</p>
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                  ${featuredArticles.map(art => `
+                    <div class="bg-white rounded-2xl p-5 border border-sand-dark shadow-sm flex flex-col justify-between">
+                      <div>
+                        <span class="inline-block text-xs font-bold text-palm bg-palm/10 px-3 py-1 rounded-full mb-3">
+                          ${art.category}
+                        </span>
+                        <h3 class="text-lg font-extrabold text-stone-900 mb-2 leading-snug">
+                          <button onclick="navigateTo('article', '${art.id}')" class="text-right hover:text-burgundy transition">
+                            ${art.title}
+                          </button>
+                        </h3>
+                        <p class="text-sm text-stone-600 leading-relaxed mb-4">${art.excerpt}</p>
+                      </div>
+                      <button
+                        onclick="navigateTo('article', '${art.id}')"
+                        class="text-sm font-bold text-burgundy hover:text-palm inline-flex items-center gap-2 self-start"
+                      >
+                        <span>متابعة القراءة</span>
+                        <i class="fa-solid fa-arrow-left text-xs"></i>
+                      </button>
+                    </div>
+                  `).join('')}
+                </div>
+              </div>
+            </section>
+          ` : ''}
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 7. عرض صفحة القسم التحريري (Category View)
+    // =========================================================================
+    function renderCategoryView() {
+      const catObj = CATEGORIES.find(c => c.name === state.selectedCategory) || CATEGORIES[0];
+      const catArticles = state.articles.filter(a => a.category === catObj.name);
+
+      return `
+        <div class="fade-in max-w-7xl mx-auto px-4 py-8">
+          <!-- مسار التنقل (Breadcrumb) -->
+          <div class="flex items-center gap-2 text-xs font-bold text-stone-500 mb-5">
+            <button onclick="navigateTo('home')" class="hover:text-burgundy">الرئيسية</button>
+            <i class="fa-solid fa-chevron-left text-[10px]"></i>
+            <span class="text-burgundy">${catObj.name}</span>
+          </div>
+
+          <!-- ترويسة القسم -->
+          <div class="relative rounded-3xl overflow-hidden bg-burgundy-dark text-white p-8 sm:p-10 mb-8 border border-gold/40 shadow">
+            <img src="${catObj.image}" alt="${catObj.name}" class="absolute inset-0 w-full h-full object-cover opacity-30" />
+            <div class="relative z-10 max-w-3xl space-y-3">
+              <div class="inline-flex items-center gap-2 bg-gold text-stone-950 text-xs font-extrabold px-3.5 py-1.5 rounded-full">
+                <i class="fa-solid ${catObj.icon}"></i>
+                <span>قسم تحريري متخصص</span>
+              </div>
+              <h2 class="text-3xl sm:text-4xl font-extrabold">${catObj.name}</h2>
+              <p class="text-sm sm:text-base text-sand leading-relaxed">${catObj.description}</p>
+            </div>
+          </div>
+
+          <!-- قائمة مقالات القسم -->
+          ${catArticles.length > 0 ? `
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              ${catArticles.map(art => createArticleCardHTML(art)).join('')}
+            </div>
+          ` : `
+            <div class="bg-white rounded-2xl p-10 text-center border border-sand-dark space-y-4">
+              <i class="fa-regular fa-folder-open text-4xl text-gold-dark"></i>
+              <h3 class="text-xl font-bold text-stone-800">لا توجد مقالات منشورة في هذا القسم حاليًا</h3>
+              <p class="text-sm text-stone-600">يمكنك إضافة مقالات جديدة وتصنيفها ضمن هذا القسم عبر لوحة تحكم WordPress.</p>
+              <button onclick="navigateTo('admin')" class="bg-palm text-white font-bold px-5 py-2.5 rounded-xl text-sm">
+                إضافة مقال جديد
+              </button>
+            </div>
+          `}
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 8. عرض صفحة المقال الكاملة أو المقابلة الصحفية (Article / Interview View)
+    // =========================================================================
+    function renderArticleView() {
+      const article = state.articles.find(a => a.id === state.selectedArticleId) || state.articles[0];
+      if (!article) return renderHomeView();
+
+      const relatedArticles = state.articles
+        .filter(a => a.id !== article.id && (a.category === article.category || a.featured))
+        .slice(0, 3);
+
+      return `
+        <div class="fade-in max-w-5xl mx-auto px-4 py-8">
+          <!-- مسار التنقل -->
+          <div class="flex flex-wrap items-center gap-2 text-xs font-bold text-stone-500 mb-6">
+            <button onclick="navigateTo('home')" class="hover:text-burgundy">الرئيسية</button>
+            <i class="fa-solid fa-chevron-left text-[10px]"></i>
+            <button onclick="navigateTo('category', '${article.category}')" class="hover:text-burgundy">${article.category}</button>
+            <i class="fa-solid fa-chevron-left text-[10px]"></i>
+            <span class="text-burgundy line-clamp-1">${article.title}</span>
+          </div>
+
+          <article class="bg-white rounded-3xl overflow-hidden border border-sand-dark shadow-sm">
+            <!-- رأس المقال -->
+            <div class="p-6 sm:p-10 pb-6 space-y-4">
+              <div class="flex flex-wrap items-center gap-3">
+                <button
+                  onclick="navigateTo('category', '${article.category}')"
+                  class="bg-burgundy text-white text-xs font-bold px-3.5 py-1.5 rounded-full"
+                >
+                  ${article.category}
+                </button>
+                <span class="text-xs text-stone-500 font-semibold">
+                  <i class="fa-regular fa-clock ml-1 text-gold-dark"></i>وقت القراءة: ${article.readTime || '4 دقائق'}
+                </span>
+                <span class="text-xs text-stone-500 font-semibold">
+                  <i class="fa-regular fa-pen-to-square ml-1 text-palm"></i>إعداد: ${article.author || 'هيئة التحرير'}
+                </span>
+              </div>
+
+              <h1 class="text-2xl sm:text-4xl font-extrabold text-stone-900 leading-snug">
+                ${article.title}
+              </h1>
+
+              <p class="text-base sm:text-lg text-stone-600 leading-relaxed font-medium">
+                ${article.excerpt}
+              </p>
+            </div>
+
+            <!-- صورة المقال الرئيسية -->
+            <div class="px-6 sm:px-10">
+              <div class="rounded-2xl overflow-hidden max-h-[460px] bg-sand border border-sand-dark">
+                <img
+                  src="${article.image}"
+                  alt="${article.title}"
+                  onerror="this.src='https://placehold.co/1000x500/6B1426/EFE8D8?text=الثقافة+الإماراتية'"
+                  class="w-full h-full object-cover"
+                />
+              </div>
+            </div>
+
+            <!-- متن المقال أو الحوار الصحفي -->
+            <div class="p-6 sm:p-10 space-y-6 font-editorial text-xl leading-loose text-stone-800">
+              ${article.quote ? `
+                <blockquote class="bg-sand-light border-r-4 border-gold p-5 rounded-xl font-sans text-base sm:text-lg font-bold text-burgundy">
+                  ${article.quote}
+                </blockquote>
+              ` : ''}
+
+              ${article.isInterview && Array.isArray(article.qaList) ? `
+                <div class="space-y-6 font-sans">
+                  ${article.qaList.map((item, idx) => `
+                    <div class="bg-sand-light/70 border border-sand-dark rounded-2xl p-5 space-y-2.5">
+                      <h3 class="text-base sm:text-lg font-extrabold text-burgundy flex items-start gap-2.5">
+                        <span class="bg-burgundy text-gold text-xs px-2.5 py-1 rounded-lg shrink-0 mt-0.5">س ${idx + 1}</span>
+                        <span>${item.q}</span>
+                      </h3>
+                      <p class="text-sm sm:text-base text-stone-700 leading-relaxed pr-10">
+                        <strong class="text-palm">الإجابة:</strong> ${item.a}
+                      </p>
+                    </div>
+                  `).join('')}
+                </div>
+              ` : ''}
+
+              ${Array.isArray(article.sections) ? article.sections.map(sec => `
+                <div class="space-y-2">
+                  ${sec.heading ? `<h2 class="font-sans text-xl sm:text-2xl font-extrabold text-palm pt-2">${sec.heading}</h2>` : ''}
+                  <p class="text-stone-800">${sec.body}</p>
+                </div>
+              `).join('') : ''}
+
+              ${article.rawContent ? `
+                <div class="whitespace-pre-line text-stone-800">${article.rawContent}</div>
+              ` : ''}
+            </div>
+
+            <!-- شريط الإجراءات أسفل المقال -->
+            <div class="px-6 sm:px-10 py-5 bg-sand-light border-t border-sand-dark flex flex-wrap items-center justify-between gap-4">
+              <div class="flex items-center gap-2">
+                <button
+                  onclick="copyArticleLink('${article.title}')"
+                  class="inline-flex items-center gap-2 bg-white hover:bg-burgundy hover:text-white text-stone-700 border border-sand-dark text-xs font-bold px-4 py-2.5 rounded-xl transition"
+                >
+                  <i class="fa-solid fa-share-nodes"></i>
+                  <span>نسخ عنوان المقال للمشاركة</span>
+                </button>
+              </div>
+              <button
+                onclick="navigateTo('admin', '${article.id}')"
+                class="inline-flex items-center gap-2 text-xs font-bold text-palm hover:text-burgundy"
+              >
+                <i class="fa-solid fa-pen"></i>
+                <span>تعديل هذا المقال في لوحة التحكم</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- مقالات ذات صلة -->
+          ${relatedArticles.length > 0 ? `
+            <section class="mt-12">
+              <h3 class="text-2xl font-extrabold text-burgundy mb-6">مقالات ذات صلة</h3>
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                ${relatedArticles.map(rel => createArticleCardHTML(rel)).join('')}
+              </div>
+            </section>
+          ` : ''}
+        </div>
+      `;
+    }
+
+    function copyArticleLink(title) {
+      const tempInput = document.createElement('input');
+      tempInput.value = `مجلة الثقافة الإماراتية | ${title}`;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      document.execCommand('copy');
+      document.body.removeChild(tempInput);
+      showToast('تم نسخ عنوان المقال إلى الحافظة بنجاح');
+    }
+
+    // =========================================================================
+    // 9. عرض نتائج البحث الفوري (Search View)
+    // =========================================================================
+    function renderSearchView() {
+      const q = state.searchQuery.toLowerCase();
+      const results = state.articles.filter(a =>
+        a.title.toLowerCase().includes(q) ||
+        a.excerpt.toLowerCase().includes(q) ||
+        a.category.toLowerCase().includes(q) ||
+        (a.rawContent && a.rawContent.toLowerCase().includes(q)) ||
+        (a.sections && a.sections.some(s => s.body.toLowerCase().includes(q) || s.heading.toLowerCase().includes(q)))
+      );
+
+      return `
+        <div class="fade-in max-w-7xl mx-auto px-4 py-8">
+          <div class="bg-white rounded-2xl p-6 border border-sand-dark mb-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <h2 class="text-2xl font-extrabold text-burgundy">نتائج البحث عن: «${state.searchQuery}»</h2>
+              <p class="text-sm text-stone-600 mt-1">تم العثور على ${results.length} نتيجة مطابقة في أرشيف المجلة</p>
+            </div>
+            <button
+              onclick="document.getElementById('global-search-input').value=''; handleLiveSearch('');"
+              class="bg-sand hover:bg-burgundy hover:text-white text-burgundy font-bold text-xs px-4 py-2.5 rounded-xl transition self-start"
+            >
+              مسح البحث والعودة للرئيسية
+            </button>
+          </div>
+
+          ${results.length > 0 ? `
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              ${results.map(art => createArticleCardHTML(art)).join('')}
+            </div>
+          ` : `
+            <div class="bg-white rounded-2xl p-12 text-center border border-sand-dark space-y-3">
+              <i class="fa-solid fa-magnifying-glass text-4xl text-stone-300"></i>
+              <h3 class="text-xl font-bold text-stone-800">لم يتم العثور على مقالات مطابقة لعبارة البحث</h3>
+              <p class="text-sm text-stone-500">جرّب البحث بكلمات أخرى مثل: الضيافة، السدو، الهريس، البراجيل، الأزياء، الفنون.</p>
+            </div>
+          `}
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 10. عرض صفحة "من نحن" (About View)
+    // =========================================================================
+    function renderAboutView() {
+      return `
+        <div class="fade-in max-w-5xl mx-auto px-4 py-10 space-y-8">
+          <div class="bg-burgundy-dark text-white rounded-3xl p-8 sm:p-12 border-2 border-gold/40 shadow-md">
+            <span class="inline-block bg-gold text-stone-950 text-xs font-extrabold px-4 py-1.5 rounded-full mb-4">
+              التعريف بالمشروع الأكاديمي
+            </span>
+            <h2 class="text-3xl sm:text-4xl font-extrabold mb-4">مجلة الثقافة الإماراتية</h2>
+            <p class="text-lg text-gold font-bold mb-4">«تراث أصيل.. بثقافة متجددة»</p>
+            <p class="text-sm sm:text-base text-sand leading-relaxed">
+              مجلة إلكترونية متخصصة تهدف إلى التعريف بالثقافة الإماراتية وتوثيق التراث والعادات والتقاليد والفنون والحرف الشعبية، من خلال تقديم محتوى صحفي وثقافي متنوع يجمع بين المقالات والتقارير والمقابلات والصور والمواد المرئية بأسلوب رقمي معاصر.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="bg-white rounded-2xl p-6 border border-sand-dark space-y-3">
+              <div class="w-11 h-11 rounded-xl bg-burgundy/10 text-burgundy flex items-center justify-center text-xl">
+                <i class="fa-solid fa-bullseye"></i>
+              </div>
+              <h3 class="text-xl font-extrabold text-burgundy">أهداف المجلة</h3>
+              <ul class="space-y-2 text-sm text-stone-700 list-disc pr-5 leading-relaxed">
+                <li>توثيق مفردات التراث الإماراتي بصورة رقمية منظمة وموثوقة.</li>
+                <li>تعزيز الوعي الثقافي لدى الشباب والمقيمين والزوار بالهوية الإماراتية.</li>
+                <li>تقديم قوالب صحفية حديثة تجمع بين النص والصورة والوسائط المتعددة.</li>
+                <li>تطبيق مهارات الإعلام الإلكتروني في التحرير والتصميم وإدارة المحتوى.</li>
+              </ul>
+            </div>
+
+            <div class="bg-white rounded-2xl p-6 border border-sand-dark space-y-3">
+              <div class="w-11 h-11 rounded-xl bg-palm/10 text-palm flex items-center justify-center text-xl">
+                <i class="fa-solid fa-graduation-cap"></i>
+              </div>
+              <h3 class="text-xl font-extrabold text-palm">بيانات مشروع التخرج</h3>
+              <div class="space-y-2.5 text-sm text-stone-700 bg-sand-light p-4 rounded-xl border border-sand-dark">
+                <p><strong>عنوان المشروع:</strong> إنتاج مجلة إلكترونية متخصصة في الثقافة الإماراتية</p>
+                <p><strong>إعداد الطالب:</strong> عمر طارق مصطفى الطيب</p>
+                <p><strong>الرقم الجامعي:</strong> S210089502</p>
+                <p><strong>القسم العلمي:</strong> الإعلام الإلكتروني</p>
+                <p><strong>نظام إدارة المحتوى:</strong> WordPress CMS (نموذج تطبيقي تفاعلي)</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 11. عرض صفحة "اتصل بنا" (Contact View)
+    // =========================================================================
+    function renderContactView() {
+      return `
+        <div class="fade-in max-w-5xl mx-auto px-4 py-10">
+          <div class="grid grid-cols-1 lg:grid-cols-5 gap-8">
+            <!-- معلومات التواصل -->
+            <div class="lg:col-span-2 bg-burgundy text-white rounded-3xl p-8 flex flex-col justify-between space-y-6 border border-gold/40">
+              <div class="space-y-4">
+                <span class="inline-block bg-gold text-stone-950 text-xs font-extrabold px-3.5 py-1 rounded-full">
+                  تواصل مع هيئة التحرير
+                </span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold">نسعد بمقترحاتكم ومشاركاتكم الثقافية</h2>
+                <p class="text-sm text-sand/90 leading-relaxed">
+                  ترحب مجلة الثقافة الإماراتية باستفسارات الباحثين والمهتمين بالتراث، ومقترحات تطوير المحتوى الثقافي.
+                </p>
+              </div>
+
+              <div class="space-y-4 text-sm">
+                <div class="flex items-center gap-3 bg-black/20 p-3.5 rounded-xl">
+                  <i class="fa-solid fa-envelope text-gold text-lg"></i>
+                  <div>
+                    <span class="block text-xs text-sand/75">البريد الإلكتروني التحريري</span>
+                    <span class="font-bold">editorial@emirati-culture.ae</span>
+                  </div>
+                </div>
+                <div class="flex items-center gap-3 bg-black/20 p-3.5 rounded-xl">
+                  <i class="fa-solid fa-location-dot text-gold text-lg"></i>
+                  <div>
+                    <span class="block text-xs text-sand/75">المقر الأكاديمي</span>
+                    <span class="font-bold">قسم الإعلام الإلكتروني • الإمارات العربية المتحدة</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- نموذج التواصل التفاعلي -->
+            <div class="lg:col-span-3 bg-white rounded-3xl p-8 border border-sand-dark shadow-sm">
+              <h3 class="text-2xl font-extrabold text-burgundy mb-2">نموذج المراسلة المباشرة</h3>
+              <p class="text-sm text-stone-600 mb-6">املأ الحقول التالية لإرسال رسالتك إلى فريق المجلة:</p>
+
+              <form onsubmit="handleContactSubmit(event)" class="space-y-4">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label class="block text-xs font-bold text-stone-700 mb-1.5">الاسم الكامل *</label>
+                    <input type="text" id="contact-name" required placeholder="أدخل اسمك" class="w-full bg-sand-light border border-sand-dark rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-burgundy" />
+                  </div>
+                  <div>
+                    <label class="block text-xs font-bold text-stone-700 mb-1.5">البريد الإلكتروني *</label>
+                    <input type="email" id="contact-email" required placeholder="name@example.com" class="w-full bg-sand-light border border-sand-dark rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-burgundy" />
+                  </div>
+                </div>
+
+                <div>
+                  <label class="block text-xs font-bold text-stone-700 mb-1.5">موضوع الرسالة *</label>
+                  <input type="text" id="contact-subject" required placeholder="مقترح مقال / استفسار ثقافي / ملاحظة" class="w-full bg-sand-light border border-sand-dark rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-burgundy" />
+                </div>
+
+                <div>
+                  <label class="block text-xs font-bold text-stone-700 mb-1.5">نص الرسالة *</label>
+                  <textarea id="contact-message" rows="4" required placeholder="اكتب رسالتك هنا..." class="w-full bg-sand-light border border-sand-dark rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-burgundy"></textarea>
+                </div>
+
+                <button type="submit" class="bg-palm hover:bg-palm-dark text-white font-bold px-6 py-3 rounded-xl text-sm transition inline-flex items-center gap-2 shadow">
+                  <i class="fa-solid fa-paper-plane"></i>
+                  <span>إرسال الرسالة</span>
+                </button>
+              </form>
+
+              <div id="contact-confirmation" class="hidden mt-5 bg-palm/10 border border-palm text-palm rounded-2xl p-4 text-sm font-bold flex items-center gap-3">
+                <i class="fa-solid fa-circle-check text-xl"></i>
+                <span>شكرًا لتواصلك مع مجلة الثقافة الإماراتية! تم استلام رسالتك بنجاح.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function handleContactSubmit(e) {
+      e.preventDefault();
+      document.getElementById('contact-confirmation').classList.remove('hidden');
+      e.target.reset();
+      showToast('تم إرسال رسالتك إلى هيئة تحرير المجلة بنجاح');
+    }
+
+    // =========================================================================
+    // 12. لوحة تحكم إدارة المحتوى (WordPress CMS Simulation)
+    // =========================================================================
+    function renderAdminView() {
+      const editingArticle = state.editingArticleId
+        ? state.articles.find(a => a.id === state.editingArticleId)
+        : null;
+
+      // استخراج النص للتحرير إذا كان المقال مقسمًا إلى فقرات
+      let defaultBodyText = '';
+      if (editingArticle) {
+        if (editingArticle.rawContent) {
+          defaultBodyText = editingArticle.rawContent;
+        } else if (Array.isArray(editingArticle.sections)) {
+          defaultBodyText = editingArticle.sections.map(s => `${s.heading}\n${s.body}`).join('\n\n');
+        } else if (Array.isArray(editingArticle.qaList)) {
+          defaultBodyText = editingArticle.qaList.map(q => `سؤال: ${q.q}\nإجابة: ${q.a}`).join('\n\n');
+        }
+      }
+
+      return `
+        <div class="fade-in max-w-7xl mx-auto px-4 py-8">
+          <!-- شريط علوي يحاكي لوحة تحكم WordPress -->
+          <div class="bg-[#1D2327] text-white rounded-2xl p-5 mb-8 flex flex-wrap items-center justify-between gap-4 shadow">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-xl bg-[#2271B1] flex items-center justify-center text-white text-xl">
+                <i class="fa-brands fa-wordpress"></i>
+              </div>
+              <div>
+                <h2 class="text-lg sm:text-xl font-extrabold">لوحة تحكم إدارة المحتوى (WordPress CMS)</h2>
+                <p class="text-xs text-stone-300">إضافة المقالات وتعديلها وحذفها وتصنيفها مباشرة مع التحديث الفوري للمجلة</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-2">
+              <button
+                onclick="resetDefaultArticles()"
+                class="bg-white/10 hover:bg-white/20 text-xs font-bold px-3.5 py-2 rounded-xl transition"
+              >
+                <i class="fa-solid fa-rotate-left ml-1"></i>استعادة المقالات الافتراضية
+              </button>
+              <button
+                onclick="navigateTo('home')"
+                class="bg-gold text-stone-950 text-xs font-extrabold px-4 py-2 rounded-xl transition"
+              >
+                معاينة الموقع
+              </button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+            <!-- نموذج إضافة / تعديل مقال (5 أعمدة) -->
+            <div class="lg:col-span-5 bg-white rounded-2xl p-6 border border-sand-dark shadow-sm h-fit">
+              <div class="flex items-center justify-between pb-4 mb-5 border-b border-sand">
+                <h3 class="text-lg font-extrabold text-burgundy">
+                  <i class="fa-solid ${editingArticle ? 'fa-pen-to-square' : 'fa-circle-plus'} ml-1.5 text-palm"></i>
+                  ${editingArticle ? 'تعديل المقال المحدد' : 'إضافة مقال صحفي جديد'}
+                </h3>
+                ${editingArticle ? `
+                  <button onclick="navigateTo('admin', null)" class="text-xs font-bold text-stone-500 hover:text-burgundy">
+                    إلغاء التعديل
+                  </button>
+                ` : ''}
+              </div>
+
+              <form onsubmit="handleSaveArticle(event)" class="space-y-4">
+                <div>
+                  <label class="block text-xs font-bold text-stone-700 mb-1">عنوان المقال *</label>
+                  <input
+                    type="text"
+                    id="cms-title"
+                    required
+                    value="${editingArticle ? editingArticle.title.replace(/"/g, '&quot;') : ''}"
+                    placeholder="مثال: الغوص على اللؤلؤ في ذاكرة الساحل الإماراتي"
+                    class="w-full bg-sand-light border border-sand-dark rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-burgundy"
+                  />
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div>
+                    <label class="block text-xs font-bold text-stone-700 mb-1">التصنيف (القسم) *</label>
+                    <select id="cms-category" class="w-full bg-sand-light border border-sand-dark rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:border-burgundy">
+                      ${CATEGORIES.map(c => `
+                        <option value="${c.name}" ${editingArticle && editingArticle.category === c.name ? 'selected' : ''}>
+                          ${c.name}
+                        </option>
+                      `).join('')}
+                    </select>
+                  </div>
+                  <div>
+                    <label class="block text-xs font-bold text-stone-700 mb-1">مدة القراءة التقديرية</label>
+                    <input
+                      type="text"
+                      id="cms-readtime"
+                      value="${editingArticle ? (editingArticle.readTime || '4 دقائق') : '4 دقائق'}"
+                      class="w-full bg-sand-light border border-sand-dark rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-burgundy"
+                    />
+                  </div>
+                </div>
+
+                <div>
+                  <label class="block text-xs font-bold text-stone-700 mb-1">اختيار صورة تراثية جاهزة</label>
+                  <select
+                    onchange="document.getElementById('cms-image').value = this.value"
+                    class="w-full bg-sand-light border border-sand-dark rounded-xl px-3 py-2 text-xs mb-2 focus:outline-none focus:border-burgundy"
+                  >
+                    <option value="">-- اختر صورة من مكتبة المجلة --</option>
+                    ${PRESET_IMAGES.map(img => `
+                      <option value="${img.url}">${img.label}</option>
+                    `).join('')}
+                  </select>
+                  <input
+                    type="url"
+                    id="cms-image"
+                    required
+                    value="${editingArticle ? editingArticle.image : PRESET_IMAGES[0].url}"
+                    placeholder="أو ضع رابط الصورة هنا (https://...)"
+                    class="w-full bg-sand-light border border-sand-dark rounded-xl px-3.5 py-2 text-xs focus:outline-none focus:border-burgundy"
+                  />
+                </div>
+
+                <div>
+                  <label class="block text-xs font-bold text-stone-700 mb-1">ملخص المقال (المقدمة الصحفية) *</label>
+                  <textarea
+                    id="cms-excerpt"
+                    rows="2"
+                    required
+                    placeholder="فقرة تمهيدية موجزة تظهر في بطاقة المقال..."
+                    class="w-full bg-sand-light border border-sand-dark rounded-xl px-3.5 py-2 text-sm focus:outline-none focus:border-burgundy"
+                  >${editingArticle ? editingArticle.excerpt : ''}</textarea>
+                </div>
+
+                <div>
+                  <label class="block text-xs font-bold text-stone-700 mb-1">اقتباس مبرز (اختياري)</label>
+                  <input
+                    type="text"
+                    id="cms-quote"
+                    value="${editingArticle && editingArticle.quote ? editingArticle.quote.replace(/"/g, '&quot;') : ''}"
+                    placeholder="عبارة محورية تُبرز داخل المقال"
+                    class="w-full bg-sand-light border border-sand-dark rounded-xl px-3.5 py-2 text-sm focus:outline-none focus:border-burgundy"
+                  />
+                </div>
+
+                <div>
+                  <label class="block text-xs font-bold text-stone-700 mb-1">النص الصحفي الكامل *</label>
+                  <textarea
+                    id="cms-content"
+                    rows="5"
+                    required
+                    placeholder="اكتب فقرات المقال الصحفي هنا..."
+                    class="w-full bg-sand-light border border-sand-dark rounded-xl px-3.5 py-2 text-sm focus:outline-none focus:border-burgundy"
+                  >${defaultBodyText}</textarea>
+                </div>
+
+                <div class="flex items-center gap-2">
+                  <input
+                    type="checkbox"
+                    id="cms-featured"
+                    ${editingArticle && editingArticle.featured ? 'checked' : ''}
+                    class="w-4 h-4 accent-burgundy rounded"
+                  />
+                  <label for="cms-featured" class="text-xs font-bold text-stone-700">تثبيت ضمن قسم «موضوعات مميزة» في الصفحة الرئيسية</label>
+                </div>
+
+                <button
+                  type="submit"
+                  class="w-full bg-burgundy hover:bg-burgundy-dark text-white font-bold py-3 rounded-xl text-sm shadow transition flex items-center justify-center gap-2"
+                >
+                  <i class="fa-solid fa-floppy-disk"></i>
+                  <span>${editingArticle ? 'حفظ التعديلات وتحديث المقال' : 'نشر المقال في المجلة'}</span>
+                </button>
+              </form>
+            </div>
+
+            <!-- جدول إدارة المقالات المنشورة (7 أعمدة) -->
+            <div class="lg:col-span-7 bg-white rounded-2xl p-6 border border-sand-dark shadow-sm">
+              <div class="flex items-center justify-between pb-4 mb-5 border-b border-sand">
+                <div>
+                  <h3 class="text-lg font-extrabold text-stone-900">المقالات المنشورة (${state.articles.length})</h3>
+                  <p class="text-xs text-stone-500">يمكنك معاينة أو تعديل أو حذف أي مقال مباشرة</p>
+                </div>
+              </div>
+
+              <div class="space-y-3">
+                ${state.articles.map(art => `
+                  <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 p-4 rounded-2xl bg-sand-light/60 border border-sand-dark hover:border-burgundy/40 transition">
+                    <div class="flex items-center gap-3.5">
+                      <img
+                        src="${art.image}"
+                        alt="${art.title}"
+                        onerror="this.src='https://placehold.co/120x120/6B1426/EFE8D8?text=مقال'"
+                        class="w-16 h-16 rounded-xl object-cover shrink-0 border border-sand-dark"
+                      />
+                      <div>
+                        <div class="flex flex-wrap items-center gap-2 mb-1">
+                          <span class="text-[11px] font-bold bg-burgundy/10 text-burgundy px-2.5 py-0.5 rounded-full">
+                            ${art.category}
+                          </span>
+                          ${art.featured ? `<span class="text-[11px] font-bold bg-gold/25 text-stone-800 px-2 py-0.5 rounded-full">مميز</span>` : ''}
+                        </div>
+                        <h4 class="text-sm font-extrabold text-stone-900 line-clamp-1">${art.title}</h4>
+                        <p class="text-xs text-stone-500 line-clamp-1 mt-0.5">${art.excerpt}</p>
+                      </div>
+                    </div>
+
+                    <div class="flex items-center gap-2 self-end sm:self-center shrink-0">
+                      <button
+                        onclick="navigateTo('article', '${art.id}')"
+                        title="عرض المقال"
+                        class="p-2 rounded-lg bg-white border border-sand-dark text-stone-700 hover:text-palm transition text-xs font-bold"
+                      >
+                        <i class="fa-solid fa-eye"></i>
+                      </button>
+                      <button
+                        onclick="navigateTo('admin', '${art.id}')"
+                        title="تعديل المقال"
+                        class="p-2 rounded-lg bg-white border border-sand-dark text-palm hover:bg-palm hover:text-white transition text-xs font-bold"
+                      >
+                        <i class="fa-solid fa-pen"></i>
+                      </button>
+                      <button
+                        onclick="deleteArticle('${art.id}')"
+                        title="حذف المقال"
+                        class="p-2 rounded-lg bg-white border border-sand-dark text-burgundy hover:bg-burgundy hover:text-white transition text-xs font-bold"
+                      >
+                        <i class="fa-solid fa-trash"></i>
+                      </button>
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function handleSaveArticle(e) {
+      e.preventDefault();
+      const title = document.getElementById('cms-title').value.trim();
+      const category = document.getElementById('cms-category').value;
+      const readTime = document.getElementById('cms-readtime').value.trim() || '4 دقائق';
+      const image = document.getElementById('cms-image').value.trim();
+      const excerpt = document.getElementById('cms-excerpt').value.trim();
+      const quote = document.getElementById('cms-quote').value.trim();
+      const rawContent = document.getElementById('cms-content').value.trim();
+      const featured = document.getElementById('cms-featured').checked;
+
+      if (state.editingArticleId) {
+        // تحديث مقال موجود
+        state.articles = state.articles.map(art => {
+          if (art.id === state.editingArticleId) {
+            return {
+              ...art,
+              title,
+              category,
+              readTime,
+              image,
+              excerpt,
+              quote,
+              rawContent,
+              sections: null,
+              isInterview: false,
+              featured
+            };
+          }
+          return art;
+        });
+        state.editingArticleId = null;
+        showToast('تم تحديث المقال وحفظ التغييرات بنجاح');
+      } else {
+        // إضافة مقال جديد في مقدمة المقالات
+        const newArticle = {
+          id: 'art-' + Date.now(),
+          title,
+          category,
+          readTime,
+          author: 'عمر طارق مصطفى الطيب',
+          image,
+          excerpt,
+          quote,
+          rawContent,
+          featured
+        };
+        state.articles.unshift(newArticle);
+        showToast('تم نشر المقال الجديد في المجلة بنجاح');
+      }
+
+      saveArticles(state.articles);
+      renderApp();
+    }
+
+    function deleteArticle(id) {
+      if (state.articles.length <= 1) {
+        showToast('يجب الإبقاء على مقال واحد على الأقل في المجلة', true);
+        return;
+      }
+      state.articles = state.articles.filter(a => a.id !== id);
+      if (state.editingArticleId === id) {
+        state.editingArticleId = null;
+      }
+      saveArticles(state.articles);
+      showToast('تم حذف المقال من أرشيف المجلة');
+      renderApp();
+    }
+
+    function resetDefaultArticles() {
+      state.articles = [...DEFAULT_ARTICLES];
+      state.editingArticleId = null;
+      saveArticles(state.articles);
+      showToast('تمت استعادة جميع المقالات التراثية الأساسية');
+      renderApp();
+    }
+
+    // =========================================================================
+    // 13. التوجيه الرئيسي للتطبيق (Main Render Router)
+    // =========================================================================
+    function renderApp() {
+      const root = document.getElementById('app-root');
+      switch (state.currentView) {
+        case 'home':
+          root.innerHTML = renderHomeView();
+          break;
+        case 'category':
+          root.innerHTML = renderCategoryView();
+          break;
+        case 'article':
+          root.innerHTML = renderArticleView();
+          break;
+        case 'search':
+          root.innerHTML = renderSearchView();
+          break;
+        case 'about':
+          root.innerHTML = renderAboutView();
+          break;
+        case 'contact':
+          root.innerHTML = renderContactView();
+          break;
+        case 'admin':
+          root.innerHTML = renderAdminView();
+          break;
+        default:
+          root.innerHTML = renderHomeView();
+      }
+    }
+
+    // تهيئة التطبيق عند تحميل الصفحة
+    document.addEventListener('DOMContentLoaded', () => {
+      renderNav();
+      renderApp();
+    });
+  </script>
+</body>
+</html>
